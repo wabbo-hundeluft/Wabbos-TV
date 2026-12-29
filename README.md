@@ -1,7 +1,9 @@
 # Wabbos TV
 
+[TV-Programm öffnen](https://tv.wabbos.de) · [Aktuelle Android-APK](https://github.com/wabbo-hundeluft/Wabbos-TV/releases/latest)
  
-[Quellcode für Android und Web herunterladen](Wabbos-TV-1.3-Source.zip) · Version 1.3. Vor dem Bauen das Archiv entpacken und unter Linux ggf. `chmod +x gradlew` ausführen.
+[Quellcode für Android und Web herunterladen](Wabbos-TV-Source.zip) · Vor dem Bauen das Archiv entpacken.
+
 Was läuft jetzt, was kommt um 20:15 Uhr und was möchte ich später sehen? Wabbos TV zeigt das Programm deiner Sender und speichert deinen persönlichen Schauplan auf dem Gerät.
 
 <p align="center">
@@ -9,6 +11,12 @@ Was läuft jetzt, was kommt um 20:15 Uhr und was möchte ich später sehen? Wabb
   <img src="Zeitlich.png" width="30%" alt="Programm zur gewählten Uhrzeit">
   <img src="Kalender.png" width="30%" alt="Kalender zur Tagesauswahl">
 </p>
+
+## Länder und Sprachen im Web
+
+Wähle beim ersten Start oder in den Einstellungen dein Land und deine Sprache. Die Oberfläche unterstützt Deutsch, Englisch, Französisch, Spanisch und Italienisch. Die App behält die Originaltexte der Sender und zeigt Zeiten in der Zeitzone des Geräts. Senderauswahl, Favoriten und Schauplan bleiben je Land getrennt gespeichert. Die Android-Version 1.3 enthält weiterhin das deutsche Programm.
+
+Die 34 Regionen verwenden [FreeEPG](https://www.free-epg.de/countries), für Südkorea und die Ukraine [EPGShare](https://epgshare01.online/epgshare01/) und für Bangladesch [BDIX-IPTV](https://github.com/saeidrahmanbd/BDIX-IPTV/tree/main/epg). Der Umfang variiert je Land und Quelle. Die Liste ist keine Zuschauerstatistik. Das deutsche Angebot hat zusätzlich einen Filter für öffentlich-rechtliche Sender.
 
 ## Webversion lokal starten
 
@@ -24,7 +32,7 @@ python3 server.py
 
 Der Browser speichert deine Auswahl und den Schauplan lokal. Löschen der Websitedaten entfernt diese Einträge. Der Server ruft Programmdaten und Bildvorschläge ab. Eigene Quellen werden dazu an den Server übertragen. Verwende nur Links, die du diesem Server anvertrauen möchtest.
 
-Die Backendtests laufen in der aktivierten Umgebung mit `python3 -m unittest discover tests`. Der Browser-Test `node tests/browser.cjs` benötigt Playwright, Chromium und den laufenden lokalen Dienst. Über `CHROME` lässt sich ein Chromium-Pfad angeben. Für Passenger liegt der Einstieg in `web/passenger_wsgi.py`. Nur `web/public` als Webroot verwenden. Vor öffentlicher Nutzung DNS und HTTPS für tv.wabbos.de einrichten.
+Die Backendtests laufen in der aktivierten Umgebung mit `python3 -m unittest discover tests`. Der Browser-Test `node tests/browser.cjs` benötigt Playwright, Chromium und den laufenden lokalen Dienst. Über `CHROME` lässt sich ein Chromium-Pfad angeben. Für Passenger liegt der Einstieg in `web/passenger_wsgi.py`. Nur `web/public` als Webroot verwenden. Der Webserver braucht Schreibzugriff auf den privaten Cache unter `web/.epg/`. Für die Live-Prüfung aller zusätzlichen Regionen im Ordner web `PYTHONPATH=. python3 tests/countries.py` ausführen. `node tests/international.cjs` prüft die Sprachauswahl und den Länderwechsel.
 
 ## Android
 
