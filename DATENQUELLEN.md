@@ -1,0 +1,69 @@
+# TV-Programm für Deutschland · Entscheidung zu den Datenquellen
+
+## Entscheidung für die erste Veröffentlichung
+
+„Live“ bedeutet hier einen automatisch aktualisierten Programmplan. Die App enthält keine Videostreams und betreibt keinen zentralen Programmdienst. FreeEPG Deutschland ist als Standardquelle eingebaut. TVmaze und eigene dauerhaft gültige HTTPS-Links lassen sich ergänzen. Einmalige Dateiimporte sind ausgeschlossen.
+
+In den geprüften Angeboten ließ sich keine zugleich kostenfreie, verlässlich gepflegte und für eine öffentliche App einschließlich Offline-Speicherung, redaktioneller Texte, Senderlogos und Fotos allgemein freigegebene Komplettquelle belegen. Die Prüfung umfasst Dokumentation und Nutzungsbedingungen. Es gab keine Langzeitmessung, keinen Vertragsabschluss und keinen Test mit fremden Zugangsdaten.
+
+## Was die App wirklich braucht
+
+| Funktion | Erforderlich | Verhalten bei Lücken |
+|---|---|---|
+| Sender und Tagesliste | Stabile Senderkennung, Anzeigename, Zuordnung pro Sendung, Titel, Beginn und Ende mit Zeitzone | Ersatzweise Senderkennung und „Ohne Titel“. Fehlendes Ende wird bei chronologischen Einträgen aus dem nächsten Beginn desselben Senders gebildet. Ohne Ende und Nachfolger entfällt der Eintrag. |
+| Zeitwalze und laufende Sendungen | Beginn, Ende, aktuelle Gerätezeit und lokale Zeitzone | Die App berechnet das 15-Minuten-Raster selbst. Sendungen außerhalb des gelieferten Zeitraums fehlen. Bei fehlender Zeitzone nimmt der Import UTC an. |
+| Suche und Genre | Titel, Sender und möglichst mehrere Kategorien | Suche läuft lokal in der aktuellen Auswahl. Kategorien werden als Stichwörter erkannt. Ohne Kategorien bleibt „Alles“ nutzbar. |
+| Detailkarte | Beschreibung, Besetzung und Moderation, soweit mitgeliefert | Fehlende Abschnitte entfallen. Kein automatisches Zusammensuchen von Biografien. |
+| Logo und Highlight | Getrennte Bildrechte, HTTPS-Bildadresse im Plan oder passender TVmaze-Titel | Lokales Kürzel als Ersatz. Vorschau um 20:15 Uhr für alle, zusätzlich um 20:25 Uhr für Favoriten. In der Detailansicht wird für jede Sendung ein Bild angefragt. Ein Bildabruf kontaktiert den jeweiligen Bildserver. |
+| Lieblingssender und Reihenfolge | Lokale Auswahl je Quelle und Senderkennung | Kein Konto. Bei neuer Kennung oder einem neuen Anbieter können Favoriten erneut nötig sein. |
+| Gemerkt | Quelle, Sender und Sendungsdaten beim Merken | Lokal in Room. Einträge lassen sich einzeln entfernen und werden beim Start sieben Tage nach Sendeende bereinigt. |
+
+Die Feldnamen und das Format sind im [XMLTV-Datenmodell](https://github.com/XMLTV/xmltv/blob/master/xmltv.dtd) definiert. Eine Lizenz für das Format regelt keine Rechte an den Inhalten.
+
+## Schritt für Schritt zum Programm
+
+1. **FreeEPG Deutschland.** Erst nach Bestätigung der Senderauswahl lädt die App den [von FreeEPG veröffentlichten Deutschland-Feed](https://www.free-epg.de/countries/de). Die App lädt die komprimierte Länderdatei direkt und übernimmt beim Import nur Sendungen der gewählten Sender. Für die Vorauswahl enthält die App einen lokalen Katalog aus Namen und Kennungen. Das Entfernen in den Einstellungen bleibt gespeichert. Bei der Stichprobe am 27.12.2026 enthielt der Feed 2.277 Senderkennungen und 176.706 Programmeinträge. Es gab Senderlogos, aber keine Sendungsbilder. Die zeitliche Abdeckung variiert je Sender.
+2. **TVmaze ergänzen.** Einstellungen → Programm hinzufügen → TVmaze ausprobieren → TVmaze laden. Die [TVmaze-API](https://www.tvmaze.com/api#licensing) erlaubt die Datennutzung mit Namensnennung und Weitergabe unter gleichen Bedingungen. Die bearbeiteten Daten von [TVmaze](https://www.tvmaze.com/) stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Änderungen umfassen die Auswahl deutscher linearer Programme, lokale Uhrzeiten und die Berechnung des Endes aus der Folgen- oder ersatzweise Serienlaufzeit.
+3. **EPG-plus als Alternative.** Erst [Senderliste](https://epg-plus.com/de/channels/) prüfen. [Zugangsbedingungen](https://epg-plus.com/de/access-the-data/) beachten. Nur privat und nichtkommerziell. Einzelne kostenlose Tagesdateien eignen sich nicht. Für die Plus-Daten nach der Spende per E-Mail einen persönlichen dauerhaften HTTPS-Link für full.xml.gz ohne separaten Token anfragen. Nur mit Erlaubnis für den regelmäßigen Gesamtabruf verwenden. „Eigenen Link einfügen“ → „Einfügen“ → „Programm laden“. Die App unterstützt keine separaten Token-Header und keine anbieterspezifischen Einzeldatei-Updates.
+
+Bei Unsicherheit vor dem Abruf fragen, etwa „Darf ich Ihren dauerhaften XMLTV-Link etwa alle sechs Stunden auf meinem Gerät abrufen und die Daten dort speichern? Welche Rechte gelten für Logos und Bilder?“
+
+## Senderkennzeichen
+
+[Sender und einzelne Bildquellen](app/src/main/assets/sender/QUELLEN.md) sind getrennt von den Sendezeiten zu prüfen. Die App verwendet eine feste Zuordnung über Sendernamen und regionale Varianten. Bei Simple Icons sind die Pfade mit der jeweiligen Markenfarbe versehen. Bei Wikimedia wird die SVG-Datei aus dem dortigen Dateieintrag verwendet. Externe Senderlogos werden nur bei Favoriten geladen. Wikimedia oder der jeweilige Bildserver erhält dabei die Anfrage. Markenrechte sind von den Rechten an den Programmdaten getrennt zu beurteilen.
+
+## Sendungsbilder
+
+Fehlt ein nutzbares Bild im Programm, fragt die App mit dem Titel die [ARD Mediathek](https://www.ardmediathek.de/) ab. Sie bevorzugt passende Folgenbilder und akzeptiert auch Serienbilder. Die Schnittstelle kann sich ändern. Die Suche nach „Vulkanherzen“ lieferte im Test ein abrufbares Bild. Danach kann die App den Sendungs- oder Serientitel an Cinemeta (v3-cinemeta.strem.io), die [TVmaze-Suche](https://www.tvmaze.com/api) und IMDb (v3.sg.media-imdb.com) übermitteln. Die Zusatzbilder werden über images.metahub.space oder m.media-amazon.com geladen. Die Verfügbarkeit dieser Schnittstellen ist nicht garantiert. Das gilt in der Liste bei allen Highlights und beim Öffnen jeder Detailansicht. Bei fehlenden Treffern wird auch die deutsche Wikipedia mit Sendungs- oder Serientitel abgefragt. Artikelbilder stammen von Wikimedia. Es gibt keinen zentralen Wabbos-Bildserver. Die zusätzliche Suche benötigt keine TVmaze-Programmquelle. TVmaze und der Bildhost erhalten die jeweiligen Abrufe. Die Prüfung mit „Tatort“, „Die Bergretter“, „Das Traumschiff“ und „Die falsche Tochter“ ergab erreichbare Poster. Bei TVmaze fehlte für „Vulkanherzen“ ein Treffer. Ein Titelabgleich kann gleichnamige Werke verwechseln und ersetzt keine Lizenz für Bildmaterial.
+
+## Anbieter und Bezugswege
+
+| Bezugsweg | Kosten und praktische Eignung | Entscheidung |
+|---|---|---|
+| Eigener Fernsehanbieter oder Empfangsgerät | Ob ein XMLTV-Export enthalten ist, hängt vom Vertrag und vom Gerät ab. Ein direkter Link ist für regelmäßige Updates am bequemsten. Eine Datei ist nur eine Momentaufnahme. | Erste Wahl, wenn das Speichern und Aktualisieren erlaubt ist. Keine Anbieterkennwörter abfragen. Keine normale Programm-Webseite oder Wiedergabeliste verwenden. |
+| [Tvheadend](https://docs.tvheadend.org/documentation/configuration/electronic-program-guide) | Kann die mit dem DVB-Signal empfangenen Programminformationen nutzen. Bei vorhandenem Empfang und Server ist kein zusätzlicher Datenanbieter notwendig. Hardware und Betrieb können Geld kosten. Beschreibungen, Bilder und Vorlauf schwanken. | Für technisch versierte Haushalte. Den [XMLTV-Export](https://docs.tvheadend.org/documentation/development/xmltv/output) über eine bereits sicher eingerichtete HTTPS-Verbindung verwenden. Die dokumentierte HTTP-Adresse funktioniert nicht direkt im HTTPS-Feld. Keine Portfreigabe zur Einrichtung nötig. |
+| [FreeEPG Deutschland](https://www.free-epg.de/countries/de) | Frei abrufbarer komprimierter Länderfeed. Die [Anleitung](https://www.free-epg.de/docs) beschreibt den Einsatz in Playern und schließt eine Vollständigkeitsgarantie aus. Kein nachgewiesener Anspruch auf Verfügbarkeit oder Rechte an sämtlichen Daten und Bildern. | Im privaten Build direkt eingebunden. Die Bedingungen für eine Verbreitung sowie Rechte an Texten und Bildern bleiben gesondert zu klären. |
+| [ARD-Metadaten und Programmbegleitmaterial](https://presse.wdr.de/plounge/sammel-newsletter/AGB/AGBs_Nutzung_von_Metadaten_und_PG-Begleitmaterial_der_ARD.pdf) | Sendernahe Quelle. Die veröffentlichte Fassung nennt EPG-Betreiber in Abschnitt 2.1. Je nach Dienst sind Zustimmung oder Antrag nötig. Vorgaben u. a. zu Aktualität, Herkunft, Werbung, Aufbewahrung und Weitergabe in Abschnitt 3. | Sinnvolle erste Betreiberanfrage. Aktuellen Vertrag und Kosten bestätigen lassen. Täglicher Abruf und Offline-Kopien sind nicht automatisch gedeckt. |
+| [ZDF-Presseportal](https://presseportal.zdf.de/service-links/nutzungsbedingungen) | Registrierung, Freischaltung und zweckgebundene Nutzung des Materials nach Abschnitten 2 und 3. Eine honorarfreie Einzelnutzung ist keine allgemeine laufende App-Lizenz. | ZDF direkt nach einer EPG-Vereinbarung fragen. Keine automatisierte Übernahme von Portaltexten, Logos oder Fotos. |
+| [TV-Browser](https://www.tvbrowser.org/index.php?id=datasoft&lang=de) | Verweist auf unterschiedliche Datenquellen. Die freie Nutzung des Programms belegt keine Weitergaberechte an dessen Senderpaketen. | Keine Übernahme der Programmpakete. |
+| [TMDB](https://developer.themoviedb.org/docs/faq) | Ergänzende Film- und Seriendaten. Kostenfreie API-Nutzung unter Bedingungen für nichtkommerzielle Zwecke mit Quellenhinweis. Kommerzielle Verwendung gesondert klären. Titel allein kann zum falschen Film führen. | Keine Sendezeiten. Im Standardbuild ohne Token deaktiviert. Für die Veröffentlichung deaktiviert lassen. Private Sonderbuilds können Titel an TMDB senden, ein eingebautes Token ist extrahierbar. |
+
+## Rechtliche Grenzen und Datenschutz
+
+Für Deutschland sind unter anderem [§ 87b UrhG](https://www.gesetze-im-internet.de/urhg/__87b.html) und [§ 87c UrhG](https://www.gesetze-im-internet.de/urhg/__87c.html) relevant. Bei einer geschützten Datenbank kann auch eine wiederholte systematische Übernahme kleiner Teile rechtlich relevant werden. Die Privatgebrauchsausnahme in § 87c Abs. 1 Nr. 1 greift für dort beschriebene elektronisch einzeln zugängliche Datenbanken nicht pauschal. Hinzu kommen Vertragsbedingungen und eigenständige Rechte an Texten, Bildern und Marken.
+
+Die manuelle Eingabe trennt die App technisch vom Datenangebot. Sie erteilt weder dem Nutzer noch dem Betreiber eine Lizenz. Vor Veröffentlichung das konkrete Geschäftsmodell, die Quellenvermittlung, die Datenschutzhinweise und die Rechte durch eine dafür qualifizierte Stelle prüfen lassen.
+
+Die Adresse kann persönliche Kennungen enthalten. Der Import zeigt im Anschluss nur den Host an. Die vollständige Adresse wird in der lokalen Room-Datenbank gespeichert und ist nicht zusätzlich verschlüsselt. Android-Backup ist im Manifest deaktiviert. Keine Adressen in Supportanfragen oder Screenshots veröffentlichen. Der jeweilige Server sieht den Abruf. Bei Favoriten können weitere Bildserver kontaktiert werden. Das Löschen der Quelle entfernt zugehörige Programmdaten, Favoriten und gemerkte Sendungen. Bilder können im Cache verbleiben.
+
+## Betriebsqualität
+
+- WorkManager plant bei Internetverbindung für FreeEPG einen Abruf alle 24 Stunden, für zusätzliche Quellen alle sechs Stunden. Herunterziehen am Listenanfang startet einen manuellen Abruf. Android kann ihn verschieben. „Jetzt aktualisieren“ stößt einen zusätzlichen Abruf an. Bei Ausfall bleibt der letzte erfolgreiche Stand mit Fehlerhinweis erhalten. Die Zeitansicht zeigt nur Sendungen innerhalb ihrer tatsächlichen Zeitspanne. Aktualität in Echtzeit ist nicht garantiert.
+- TVmaze wird für gestern bis übermorgen in der Zeitzone Europe/Berlin abgefragt. Am 27.12.2026 ergaben die vier Tagesantworten zusammen sieben Einträge. Der [Tagesabruf für den 27.12.](https://api.tvmaze.com/schedule?country=DE&date=2026-12-27) enthielt lediglich eine Sendung im Ersten. Die Stichprobe belegt keine lückenlose Versorgung. Der Import verlangt bei dieser dynamischen API mindestens einen noch nicht beendeten Eintrag. Bei Lücken gibt es einen Sprung zum nächsten bekannten Termin.
+- Eigene Links müssen über HTTPS abrufbar sein. Erkennbare feste Tagesdaten im Pfad oder in der Abfrage werden abgewiesen. XMLTV und gzip bis 160 MiB entpackt werden unterstützt. Ein laufender Eintrag und ein weiterer Beginn innerhalb der nächsten 24 Stunden sind erforderlich. Diese Prüfung gilt für den gesamten Plan, nicht pro Sender. Eine unauffällig benannte Momentaufnahme kann sie zunächst bestehen. Ob der Zeitraum weitergeschrieben wird, zeigt der Vergleich des letzten Sendeendes beim Folgeabruf. Ein unveränderter Zeitraum allein ist kein Fehler. Abgelaufene Pläne werden nicht erneut aktiviert.
+- Vor einem eigenen Anbieterangebot vier Wochen lang mindestens Das Erste, ZDF, arte, 3sat und zwei regionale Sender prüfen. Pro Tag Abruf, fehlende Zeiträume, Überschneidungen, Uhrzeit nach Sommerzeitwechsel, kurzfristige Änderungen und Abdeckung der Abendstunden dokumentieren. Fotos getrennt bewerten. Akzeptanzkriterien vor Vertragsabschluss festlegen.
+- Bei Ausfällen nur eine andere ausdrücklich autorisierte Quelle einsetzen. Kein stiller Wechsel zu einem Drittanbieter.
+
+## Vorlage für die Betreiberanfrage
+
+Wir entwickeln eine deutschsprachige Open-Source-Programmübersicht für Android und Android TV. Können Sie uns den Zugang zu den Sendezeiten, Titeln, Kategorien und Beschreibungen Ihrer Programme ermöglichen? Bitte nennen Sie getrennt die Bedingungen für Fotos und Logos. Uns interessieren insbesondere die direkte Auslieferung an Endgeräte, die erlaubte Abrufhäufigkeit, Offline-Speicherdauer, Quellenkennzeichnung, Löschpflichten, mögliche Kosten und die Nutzung in einer privat oder kommerziell betriebenen App. Gibt es einen Testzugang und eine Ansprechperson für Programmänderungen?
