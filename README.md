@@ -1,10 +1,8 @@
-# Wabbos TV
+# Zapp
 
-[TV-Programm öffnen](https://tv.wabbos.de) · [Aktuelle Android-APK](https://github.com/wabbo-hundeluft/Wabbos-TV/releases/latest)
- 
-[Quellcode für Android und Web herunterladen](Wabbos-TV-Source.zip) · Vor dem Bauen das Archiv entpacken.
+[TV-Programm öffnen](https://zapp.wabbos.de) · [Aktuelle Android-APK](https://github.com/wabbo-hundeluft/Zapp/releases/latest) · [Quellcode 1.4.1](./Zapp-1.4.1-Source.zip)
 
-Was läuft jetzt, was kommt um 20:15 Uhr und was möchte ich später sehen? Wabbos TV zeigt das Programm deiner Sender und speichert deinen persönlichen Schauplan auf dem Gerät.
+Was läuft jetzt, was kommt um 20:15 Uhr und was möchte ich später sehen? Zapp zeigt das Programm deiner Sender und speichert deinen persönlichen Schauplan auf dem Gerät.
 
 <p align="center">
   <img src="Sender.png" width="30%" alt="Aktuelle Sendung und Tagesprogramm">
@@ -12,9 +10,9 @@ Was läuft jetzt, was kommt um 20:15 Uhr und was möchte ich später sehen? Wabb
   <img src="Kalender.png" width="30%" alt="Kalender zur Tagesauswahl">
 </p>
 
-## Länder und Sprachen im Web
+## Länder und Sprachen in Android und Web
 
-Wähle beim ersten Start oder in den Einstellungen dein Land und deine Sprache. Die Oberfläche unterstützt Deutsch, Englisch, Französisch, Spanisch und Italienisch. Die App behält die Originaltexte der Sender und zeigt Zeiten in der Zeitzone des Geräts. Senderauswahl, Favoriten und Schauplan bleiben je Land getrennt gespeichert. Die Android-Version 1.3 enthält weiterhin das deutsche Programm.
+Wähle beim ersten Start oder in den Einstellungen dein Land und deine Sprache. Die Oberfläche unterstützt Deutsch, Englisch, Französisch, Spanisch und Italienisch. Die App behält die Originaltexte der Sender und zeigt Zeiten in der Zeitzone des Geräts. Senderauswahl, Favoriten und Schauplan bleiben je Land getrennt gespeichert.
 
 Die 34 Regionen verwenden [FreeEPG](https://www.free-epg.de/countries), für Südkorea und die Ukraine [EPGShare](https://epgshare01.online/epgshare01/) und für Bangladesch [BDIX-IPTV](https://github.com/saeidrahmanbd/BDIX-IPTV/tree/main/epg). Der Umfang variiert je Land und Quelle. Die Liste ist keine Zuschauerstatistik. Das deutsche Angebot hat zusätzlich einen Filter für öffentlich-rechtliche Sender.
 
